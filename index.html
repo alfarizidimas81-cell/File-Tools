@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FileTools - Online image tools to compress, resize, crop and convert images.">
+    <title>FileTools - Image Tools</title>
+    <link rel="stylesheet" href="style .css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="brand">
+            <h1>FileTools<span>.</span></h1>
+            <p>Your Simple Image Toolkit</p>
+        </div>
+
+        <nav class="navbar">
+            <a href="#compress">Compress</a>
+            <a href="#resize">Resize</a>
+            <a href="#crop">Crop</a>
+            <a href="#rotate">Rotate</a>
+            <a href="#convert">Convert</a>
+            <a href="#pdf">Image to PDF</a>
+            <button id="themeToggle" type="button">☀️ Light Mode</button>
+        </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+
+        <section class="hero">
+            <h2>All Your Image Tools in One Place</h2>
+            <p>Compress, resize, crop and convert your images easily.</p>
+        </section>
+
+        <!-- COMPRESS -->
+        <section class="compress-box" id="compress">
+            <h2>Compress Your Image</h2>
+
+           <div class="upload-area" id="uploadArea">
+    <div class="upload-icon">📁</div>
+    <h3>Upload Your Image</h3>
+    <p>Drag & drop gambar di sini</p>
+    <span>atau</span>
+
+    <label for="imageInput" class="upload-button">
+        Choose Image
+    </label>
+
+    <input type="file" id="imageInput" accept="image/*">
+    <div id="fileInfo"></div>
+    <button id="removeImageBtn" type="button">Remove Image</button>
+</div>
+            <div id="preview"></div>
+
+            <div class="quality-box">
+                <label>Kualitas gambar:</label>
+                <input type="range" id="quality" min="10" max="100" value="70">
+                <span id="qualityValue">70%</span>
+            </div>
+
+            <button id="compressBtn">Compress Now</button>
+            <div id="result"></div>
+        </section>
+
+        <!-- RESIZE -->
+        <section class="resize-box" id="resize">
+            <h2>Resize Image</h2>
+
+            <label>Width (px)</label>
+            <input type="number" id="resizeWidth" placeholder="Contoh: 800">
+
+            <label>Height (px)</label>
+            <input type="number" id="resizeHeight" placeholder="Contoh: 600">
+
+            <button id="resizeBtn">Resize Now</button>
+            <div id="resizeResult"></div>
+        </section>
+
+        <!-- CROP -->
+        <section class="crop-box" id="crop">
+            <h2>Crop Image</h2>
+
+            <div id="cropArea">
+                <img id="cropImage">
+
+                <div id="cropSelection">
+                    <div class="crop-handle top-left" data-handle="tl"></div>
+                    <div class="crop-handle top-right" data-handle="tr"></div>
+                    <div class="crop-handle bottom-left" data-handle="bl"></div>
+                    <div class="crop-handle bottom-right" data-handle="br"></div>
+                    <div class="crop-handle top" data-handle="t"></div>
+                    <div class="crop-handle bottom" data-handle="b"></div>
+                    <div class="crop-handle left" data-handle="l"></div>
+                    <div class="crop-handle right" data-handle="r"></div>
+                </div>
+            </div>
+
+            <div class="crop-ratios">
+                <button data-ratio="free">Free</button>
+                <button data-ratio="1">1:1</button>
+                <button data-ratio="1.3333">4:3</button>
+                <button data-ratio="1.7778">16:9</button>
+                <button data-ratio="0.5625">9:16</button>
+            </div>
+
+            <button id="cropBtn">Crop Now</button>
+
+            <div id="cropResult">
+                <h3>Preview Hasil Crop</h3>
+                <div id="cropPreview"></div>
+                <div id="cropDownload"></div>
+            </div>
+        </section>
+
+        <!-- ROTATE -->
+        <section class="rotate-box" id="rotate">
+            <h2>Rotate Image</h2>
+
+            <div class="rotate-buttons">
+                <button id="rotateLeft">↶ 90°</button>
+                <button id="rotateRight">↷ 90°</button>
+                <button id="rotate180">180°</button>
+            </div>
+
+            <div id="rotatePreview"></div>
+            <button id="rotateDownload">Download Image</button>
+        </section>
+
+        <!-- CONVERT -->
+        <section class="convert-box" id="convert">
+            <h2>Convert Image</h2>
+
+            <label for="convertFormat">Pilih Format:</label>
+
+            <select id="convertFormat">
+                <option value="image/jpeg">JPG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WEBP</option>
+            </select>
+
+            <button id="convertBtn">Convert Now</button>
+
+            <div id="convertPreview"></div>
+            <div id="convertDownload"></div>
+        </section>
+
+        <!-- PDF -->
+        <section class="pdf-box" id="pdf">
+            <h2>Image to PDF</h2>
+
+            <button id="pdfBtn">Convert to PDF</button>
+            <div id="pdfResult"></div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 FileTools. All rights reserved.</p>
+        <p>Simple tools. Easy results.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
